@@ -1,0 +1,50 @@
+
+# ==============================
+# 1. FastAPI Framework
+# ==============================
+
+fastapi                  # Main backend framework for building REST APIs
+uvicorn[standard]        # ASGI server to run the FastAPI application
+
+
+# ==============================
+# 2. Database - PostgreSQL
+# ==============================
+
+sqlalchemy               # ORM to interact with PostgreSQL using Python
+psycopg[binary]           # PostgreSQL database driver
+alembic                  # Database schema migrations and version control
+
+
+# ==============================
+# 3. Data Validation
+# ==============================
+
+pydantic-settings        # Manage application settings and environment variables
+python-dotenv            # Load environment variables from .env files
+
+
+# ==============================
+# 4. Authentication
+# ==============================
+
+firebase-admin           # Verify Firebase Authentication ID tokens
+
+
+# FastAPI Framework
+fastapi
+uvicorn[standard]
+
+# PostgreSQL Database
+sqlalchemy
+psycopg[binary]
+
+# Database Migrations
+alembic
+
+# Configuration and Environment Variables
+pydantic-settings
+python-dotenv
+
+# Firebase Authentication
+firebase-admin
