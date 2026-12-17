@@ -10,7 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from app.database.base import Base
-from app.models.user import User
+from app.models import *
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 

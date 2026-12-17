@@ -1,0 +1,1496 @@
+{
+    "profile": {
+        "new": [],
+        "changed": [
+            {
+                "field": "location",
+                "old_value": "Ahmedabad, Gujarat",
+                "new_value": "Anand, Gujarat"
+            },
+            {
+                "field": "headline",
+                "old_value": "MERN Stack Developer",
+                "new_value": "Backend-focused AI Engineer with hands-on experience building AI-powered applications & scalable backend systems."
+            },
+            {
+                "field": "summary",
+                "old_value": "Full Stack Developer experienced in building React and Node.js applications.",
+                "new_value": "Backend-focused AI Engineer with hands-on experience building AI-powered applications & scalable backend systems. Experienced in developing LLM-powered applications, RAG, multi-agent workflows, & context-aware AI systems using LangChain, LangGraph, and vector databases. Skilled in integrating LLMs, AI tools, and external services to build intelligent applications, with knowledge of MCP, AI evaluation, & agent observability. Strong foundation in Python, Node.js, Express.js, microservices architecture, MongoDB, Redis, Docker, and AWS, with a focus on developing reliable and scalable AI-driven backend systems."
+            }
+        ],
+        "unchanged": [
+            {
+                "field": "phone",
+                "value": "+91 9023607602",
+                "extracted_value": "+91 9023607602"
+            }
+        ],
+        "not_found": [],
+        "not_provided": [
+            {
+                "field": "linkedin_url",
+                "existing_value": null,
+                "reason": "null",
+                "status": "missing_in_both"
+            },
+            {
+                "field": "github_url",
+                "existing_value": null,
+                "reason": "null",
+                "status": "missing_in_both"
+            },
+            {
+                "field": "portfolio_url",
+                "existing_value": null,
+                "reason": "null",
+                "status": "missing_in_both"
+            }
+        ]
+    },
+    "education": {
+        "new": [],
+        "changed": [
+            {
+                "category": "education",
+                "match_info": {
+                    "strategy": "exact_degree_specialization_institution",
+                    "confidence": 1.0,
+                    "confidence_type": "deterministic_exact_key",
+                    "matched_fields": [
+                        "degree",
+                        "institution",
+                        "specialization",
+                        "start_year",
+                        "end_year",
+                        "university"
+                    ]
+                },
+                "existing": {
+                    "degree": "Bachelor of Engineering",
+                    "specialization": "Information Technology",
+                    "institution": "Sardar Patel College of Engineering & Technology",
+                    "university": "GTU University",
+                    "start_year": 2024,
+                    "end_year": 2027,
+                    "currently_studying": true,
+                    "grade": 8.5,
+                    "description": null
+                },
+                "extracted": {
+                    "degree": "Bachelor of Engineering",
+                    "specialization": "Information Technology",
+                    "institution": "Sardar Patel College of Engineering & Technology",
+                    "university": "GTU University",
+                    "start_year": 2024,
+                    "end_year": 2027,
+                    "currently_studying": true,
+                    "grade": "8.8",
+                    "description": "CGPA: 8.8O"
+                },
+                "field_changes": [
+                    {
+                        "field": "grade",
+                        "old_value": 8.5,
+                        "new_value": "8.8"
+                    }
+                ],
+                "new_fields": [
+                    {
+                        "field": "description",
+                        "old_value": null,
+                        "new_value": "CGPA: 8.8O"
+                    }
+                ],
+                "unchanged_fields": [
+                    {
+                        "field": "degree",
+                        "value": "Bachelor of Engineering",
+                        "extracted_value": "Bachelor of Engineering"
+                    },
+                    {
+                        "field": "specialization",
+                        "value": "Information Technology",
+                        "extracted_value": "Information Technology"
+                    },
+                    {
+                        "field": "institution",
+                        "value": "Sardar Patel College of Engineering & Technology",
+                        "extracted_value": "Sardar Patel College of Engineering & Technology"
+                    },
+                    {
+                        "field": "university",
+                        "value": "GTU University",
+                        "extracted_value": "GTU University"
+                    },
+                    {
+                        "field": "start_year",
+                        "value": 2024,
+                        "extracted_value": 2024
+                    },
+                    {
+                        "field": "end_year",
+                        "value": 2027,
+                        "extracted_value": 2027
+                    },
+                    {
+                        "field": "currently_studying",
+                        "value": true,
+                        "extracted_value": true
+                    }
+                ],
+                "not_provided_fields": []
+            }
+        ],
+        "unchanged": [],
+        "not_found": [],
+        "semantic_match_suggestions": []
+    },
+    "experience": {
+        "new": [],
+        "changed": [],
+        "unchanged": [],
+        "not_found": [],
+        "semantic_match_suggestions": []
+    },
+    "projects": {
+        "new": [
+            {
+                "category": "project",
+                "data": {
+                    "name": "YouTubeMind – AI-Powered Video Transcript RAG Assistant",
+                    "category": "RAG Application",
+                    "short_description": "AI-powered video transcript RAG assistant that extracts YouTube transcripts and answers questions.",
+                    "detailed_description": "Developed a Python-based RAG application that extracts YouTube video transcripts and enables context-aware question answering using LLMs. Implemented transcript processing, text chunking, embeddings, and FAISS-based vector retrieval to generate relevant responses using Groq-powered LLMs.",
+                    "technologies": "Python, LangChain, Groq API, Hugging Face, FAISS, Streamlit, YouTube Transcript API",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "KS-AIcodeEditor – AI-Powered Code Editor",
+                    "category": "Developer Tool",
+                    "short_description": "AI-powered code editor enabling natural-language code generation and project management.",
+                    "detailed_description": "Developed an AI-powered code editor that enables developers to generate code using natural-language prompts and manage coding projects through an integrated development environment. Implemented backend APIs, project management, authentication, and Redis-based session management to support an efficient AI-assisted coding workflow.",
+                    "technologies": "React.js, Node.js, Express.js, MongoDB, Redis, AI/LLM Integration, REST APIs, JWT Authentication, Docker",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "TripByKeshAI – Agentic AI Travel Planner",
+                    "category": "AI / Agentic AI",
+                    "short_description": "Agentic AI travel planner using LangGraph, LangChain, and MCP for intelligent travel planning.",
+                    "detailed_description": "Developed an Agentic AI travel planner using LangGraph and a Supervisor Agent to orchestrate intelligent travel-planning workflows. Integrated MCP servers for external tool access, input guardrails for validation, and Human-in-the-Loop approval for reliable travel-plan execution. Built asynchronous FastAPI endpoints to create, resume, and approve travel plans.",
+                    "technologies": "Python, FastAPI, LangGraph, LangChain, MCP, Groq API, Tavily API, Guardrails, Human-in-the-Loop (HITL)",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "KeshLib : AI-Powered React Component Library",
+                    "category": "Developer Tool",
+                    "short_description": "AI-powered React component library that generates reusable components from natural-language prompts.",
+                    "detailed_description": "Developed an AI-powered MERN platform for generating, customizing, and publishing reusable React components from natural-language prompts. Published KeshLib as an npm package and implemented backend component management, AI-assisted code generation, and Razorpay premium subscriptions.",
+                    "technologies": "React.js, Java Script, Tailwind CSS, JWT(Firebase Authentication), AI Integration(open AI)",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "Cursor-like AI-powered code editor with an integrated terminal",
+                    "category": "Developer Tool",
+                    "short_description": "AI-powered code editor with integrated terminal for executing development commands.",
+                    "detailed_description": "Developed a Cursor-like AI-powered code editor with an integrated terminal for executing development commands. Integrated AI code generation to create files and automatically organize generated code within the project structure.",
+                    "technologies": null,
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "Real-time video calling application",
+                    "category": "Real-time Communication",
+                    "short_description": "Real-time video calling application using WebRTC and Socket.IO.",
+                    "detailed_description": "Built a real-time video calling application using WebRTC and Socket.IO, enabling peer-to-peer audio/video communication with signaling, room management, and low-latency connectivity.",
+                    "technologies": "WebRTC, Socket.IO",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "Audio-enabled LLM assistant",
+                    "category": "AI / ML",
+                    "short_description": "Audio-enabled LLM assistant that answers voice queries and performs tasks.",
+                    "detailed_description": "Built an audio-enabled LLM assistant that answers voice queries, performs tasks, and maintains conversation history.",
+                    "technologies": null,
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "project",
+                "data": {
+                    "name": "Custom DNS server",
+                    "category": "Networking",
+                    "short_description": "Custom DNS server to understand DNS resolution and UDP communication.",
+                    "detailed_description": "Built a custom DNS server to understand DNS resolution, UDP communication, and networking fundamentals.",
+                    "technologies": null,
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            }
+        ],
+        "changed": [
+            {
+                "category": "project",
+                "match_info": {
+                    "strategy": "ai_semantic_match",
+                    "confidence": 0.92,
+                    "confidence_type": "ai_semantic",
+                    "confidence_level": "high",
+                    "matched_fields": [
+                        "name",
+                        "category",
+                        "short_description",
+                        "detailed_description",
+                        "technologies"
+                    ],
+                    "conflicting_fields": [],
+                    "match_reason": "Both records refer to the KeshAI platform; names share 'KeshAI', categories are identical, short and detailed descriptions describe a microservices‑based multi‑agent AI platform using LangGraph, LangChain, RAG and Qdrant, and technologies overlap (React.js, Node.js, Express.js, MongoDB, Redis, Qdrant). No conflicting identity fields.",
+                    "recommendation": "recommended_match"
+                },
+                "existing": {
+                    "name": "KeshAI",
+                    "category": "AI / Agentic AI",
+                    "short_description": "Microservices-based AI assistant platform.",
+                    "detailed_description": "An AI-powered application using LangChain, LangGraph and RAG.",
+                    "technologies": "React.js, Node.js, Express.js, MongoDB, Redis, Qdrant",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "extracted": {
+                    "name": "Multi-Agent KeshAI Platform — Microservices-Based Multi-Agent AI System",
+                    "category": "AI / Agentic AI",
+                    "short_description": "Microservices-based multi-agent AI platform integrating LangGraph, LangChain, and RAG with Qdrant.",
+                    "detailed_description": "Built a multi-Agent AI platform using MERN microservices, integrating LangGraph, LangChain, and RAG with Qdrant for context-aware retrieval. Implemented Redis caching, JWT authentication, REST APIs, and Docker-based deployment and a payment gateway using Razorpay.",
+                    "technologies": "React.js, RTK, Node.js, Express.js, MongoDB, RAG, Qdrant, Redis, Docker, AWS, JWT, REST APIs",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "field_changes": [
+                    {
+                        "field": "name",
+                        "old_value": "KeshAI",
+                        "new_value": "Multi-Agent KeshAI Platform — Microservices-Based Multi-Agent AI System"
+                    },
+                    {
+                        "field": "short_description",
+                        "old_value": "Microservices-based AI assistant platform.",
+                        "new_value": "Microservices-based multi-agent AI platform integrating LangGraph, LangChain, and RAG with Qdrant."
+                    },
+                    {
+                        "field": "detailed_description",
+                        "old_value": "An AI-powered application using LangChain, LangGraph and RAG.",
+                        "new_value": "Built a multi-Agent AI platform using MERN microservices, integrating LangGraph, LangChain, and RAG with Qdrant for context-aware retrieval. Implemented Redis caching, JWT authentication, REST APIs, and Docker-based deployment and a payment gateway using Razorpay."
+                    },
+                    {
+                        "field": "technologies",
+                        "old_value": "React.js, Node.js, Express.js, MongoDB, Redis, Qdrant",
+                        "new_value": "React.js, RTK, Node.js, Express.js, MongoDB, RAG, Qdrant, Redis, Docker, AWS, JWT, REST APIs"
+                    }
+                ],
+                "new_fields": [],
+                "unchanged_fields": [
+                    {
+                        "field": "category",
+                        "value": "AI / Agentic AI",
+                        "extracted_value": "AI / Agentic AI"
+                    }
+                ],
+                "not_provided_fields": [
+                    {
+                        "field": "github_url",
+                        "existing_value": null,
+                        "reason": "null",
+                        "status": "missing_in_both"
+                    },
+                    {
+                        "field": "live_url",
+                        "existing_value": null,
+                        "reason": "null",
+                        "status": "missing_in_both"
+                    },
+                    {
+                        "field": "thumbnail",
+                        "existing_value": null,
+                        "reason": "null",
+                        "status": "missing_in_both"
+                    },
+                    {
+                        "field": "start_date",
+                        "existing_value": null,
+                        "reason": "null",
+                        "status": "missing_in_both"
+                    },
+                    {
+                        "field": "end_date",
+                        "existing_value": null,
+                        "reason": "null",
+                        "status": "missing_in_both"
+                    },
+                    {
+                        "field": "achievements",
+                        "existing_value": null,
+                        "reason": "null",
+                        "status": "missing_in_both"
+                    }
+                ]
+            }
+        ],
+        "unchanged": [],
+        "not_found": [
+            {
+                "category": "project",
+                "existing": {
+                    "name": "Old Portfolio Website",
+                    "category": "Web Development",
+                    "short_description": "Personal portfolio website.",
+                    "detailed_description": "A portfolio website showcasing development projects.",
+                    "technologies": "React.js, Tailwind CSS",
+                    "github_url": null,
+                    "live_url": null,
+                    "thumbnail": null,
+                    "start_date": null,
+                    "end_date": null,
+                    "achievements": null
+                },
+                "status": "preserved_not_found"
+            }
+        ],
+        "semantic_match_suggestions": []
+    },
+    "skills": {
+        "new": [
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Java",
+                    "category": "Programming Language",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "JavaScript",
+                    "category": "Programming Language",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "C",
+                    "category": "Programming Language",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "LangChain",
+                    "category": "Framework",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "LangGraph",
+                    "category": "Framework",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "FastAPI",
+                    "category": "Framework",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Streamlit",
+                    "category": "Framework",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Express.js",
+                    "category": "Framework",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Node.js",
+                    "category": "Technology Stack",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "MERN",
+                    "category": "Technology Stack",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Redis",
+                    "category": "Database",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Qdrant",
+                    "category": "Database",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "FAISS",
+                    "category": "Library",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Mongoose",
+                    "category": "Library",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Socket.IO",
+                    "category": "Library",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Redux Toolkit",
+                    "category": "Library",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Tailwind CSS",
+                    "category": "Library",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Pydantic",
+                    "category": "Library",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Jupyter Notebook",
+                    "category": "Developer Tools",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Google Colab",
+                    "category": "Developer Tools",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Git",
+                    "category": "Developer Tools",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "GitHub",
+                    "category": "Developer Tools",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Postman",
+                    "category": "Developer Tools",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "VS Code",
+                    "category": "Developer Tools",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Docker",
+                    "category": "DevOps",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Docker Compose",
+                    "category": "DevOps",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "GitHub Actions",
+                    "category": "DevOps",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "CI/CD",
+                    "category": "DevOps",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "AWS",
+                    "category": "Cloud",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "LLM integration",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "RAG",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Multi Agent system",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Prompt Engineering",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Agent workflow & Memory",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "MCP Server & Clients",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Hugging Face",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "DeepEval",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "LangSmith",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Langfuse",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "LLM Evaluation",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Agent Tracing",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Guardrails",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "HITL",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Groq API",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "AI Integration(open AI)",
+                    "category": "AI / ML",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "JWT",
+                    "category": "Authentication & Security",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "OAuth",
+                    "category": "Authentication & Security",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "Microservices",
+                    "category": "Architecture & Concepts",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "REST APIs",
+                    "category": "Architecture & Concepts",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "WebRTC",
+                    "category": "Networking",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            },
+            {
+                "category": "skill",
+                "data": {
+                    "name": "UDP",
+                    "category": "Networking",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "match_info": {
+                    "strategy": "unmatched",
+                    "confidence": 0.0,
+                    "confidence_type": "none",
+                    "matched_fields": []
+                }
+            }
+        ],
+        "changed": [],
+        "unchanged": [
+            {
+                "category": "skill",
+                "match_info": {
+                    "strategy": "exact_normalized_name",
+                    "confidence": 1.0,
+                    "confidence_type": "deterministic_exact_key",
+                    "matched_fields": [
+                        "name",
+                        "category"
+                    ]
+                },
+                "existing": {
+                    "name": "Python",
+                    "category": "Programming Language",
+                    "proficiency": "Intermediate",
+                    "years_of_experience": 1.0
+                },
+                "extracted": {
+                    "name": "Python",
+                    "category": "Programming Language",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "field_changes": [],
+                "new_fields": [],
+                "unchanged_fields": [
+                    {
+                        "field": "name",
+                        "value": "Python",
+                        "extracted_value": "Python"
+                    },
+                    {
+                        "field": "category",
+                        "value": "Programming Language",
+                        "extracted_value": "Programming Language"
+                    }
+                ],
+                "not_provided_fields": [
+                    {
+                        "field": "proficiency",
+                        "existing_value": "Intermediate",
+                        "reason": "null",
+                        "status": "preserved_existing"
+                    },
+                    {
+                        "field": "years_of_experience",
+                        "existing_value": 1.0,
+                        "reason": "null",
+                        "status": "preserved_existing"
+                    }
+                ]
+            },
+            {
+                "category": "skill",
+                "match_info": {
+                    "strategy": "exact_normalized_name",
+                    "confidence": 1.0,
+                    "confidence_type": "deterministic_exact_key",
+                    "matched_fields": [
+                        "name",
+                        "category"
+                    ]
+                },
+                "existing": {
+                    "name": "React.js",
+                    "category": "Framework",
+                    "proficiency": "Intermediate",
+                    "years_of_experience": 1.0
+                },
+                "extracted": {
+                    "name": "React.js",
+                    "category": "Framework",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "field_changes": [],
+                "new_fields": [],
+                "unchanged_fields": [
+                    {
+                        "field": "name",
+                        "value": "React.js",
+                        "extracted_value": "React.js"
+                    },
+                    {
+                        "field": "category",
+                        "value": "Framework",
+                        "extracted_value": "Framework"
+                    }
+                ],
+                "not_provided_fields": [
+                    {
+                        "field": "proficiency",
+                        "existing_value": "Intermediate",
+                        "reason": "null",
+                        "status": "preserved_existing"
+                    },
+                    {
+                        "field": "years_of_experience",
+                        "existing_value": 1.0,
+                        "reason": "null",
+                        "status": "preserved_existing"
+                    }
+                ]
+            },
+            {
+                "category": "skill",
+                "match_info": {
+                    "strategy": "exact_normalized_name",
+                    "confidence": 1.0,
+                    "confidence_type": "deterministic_exact_key",
+                    "matched_fields": [
+                        "name",
+                        "category"
+                    ]
+                },
+                "existing": {
+                    "name": "MongoDB",
+                    "category": "Database",
+                    "proficiency": "Intermediate",
+                    "years_of_experience": 1.0
+                },
+                "extracted": {
+                    "name": "MongoDB",
+                    "category": "Database",
+                    "proficiency": null,
+                    "years_of_experience": null
+                },
+                "field_changes": [],
+                "new_fields": [],
+                "unchanged_fields": [
+                    {
+                        "field": "name",
+                        "value": "MongoDB",
+                        "extracted_value": "MongoDB"
+                    },
+                    {
+                        "field": "category",
+                        "value": "Database",
+                        "extracted_value": "Database"
+                    }
+                ],
+                "not_provided_fields": [
+                    {
+                        "field": "proficiency",
+                        "existing_value": "Intermediate",
+                        "reason": "null",
+                        "status": "preserved_existing"
+                    },
+                    {
+                        "field": "years_of_experience",
+                        "existing_value": 1.0,
+                        "reason": "null",
+                        "status": "preserved_existing"
+                    }
+                ]
+            }
+        ],
+        "not_found": [],
+        "semantic_match_suggestions": []
+    },
+    "certifications": {
+        "new": [],
+        "changed": [],
+        "unchanged": [],
+        "not_found": [],
+        "semantic_match_suggestions": []
+    },
+    "summary": {
+        "profile": {
+            "new": 0,
+            "changed": 3,
+            "unchanged": 1,
+            "not_found": 0,
+            "not_provided": 3
+        },
+        "education": {
+            "new": 0,
+            "changed": 1,
+            "unchanged": 0,
+            "not_found": 0
+        },
+        "experience": {
+            "new": 0,
+            "changed": 0,
+            "unchanged": 0,
+            "not_found": 0
+        },
+        "projects": {
+            "new": 8,
+            "changed": 1,
+            "unchanged": 0,
+            "not_found": 1
+        },
+        "skills": {
+            "new": 51,
+            "changed": 0,
+            "unchanged": 3,
+            "not_found": 0
+        },
+        "certifications": {
+            "new": 0,
+            "changed": 0,
+            "unchanged": 0,
+            "not_found": 0
+        },
+        "collection_field_counts": {
+            "education": {
+                "new": 1,
+                "changed": 1,
+                "unchanged": 7,
+                "not_found": 0,
+                "not_provided": 0
+            },
+            "experience": {
+                "new": 0,
+                "changed": 0,
+                "unchanged": 0,
+                "not_found": 0,
+                "not_provided": 0
+            },
+            "projects": {
+                "new": 0,
+                "changed": 4,
+                "unchanged": 1,
+                "not_found": 0,
+                "not_provided": 6
+            },
+            "skills": {
+                "new": 0,
+                "changed": 0,
+                "unchanged": 6,
+                "not_found": 6,
+                "not_provided": 0
+            },
+            "certifications": {
+                "new": 0,
+                "changed": 0,
+                "unchanged": 0,
+                "not_found": 0,
+                "not_provided": 0
+            }
+        },
+        "counting_basis": {
+            "profile": "field_level",
+            "education": "record_level",
+            "experience": "record_level",
+            "projects": "record_level",
+            "skills": "record_level",
+            "certifications": "record_level",
+            "collection_field_counts": "field_level_across_matched_records_only",
+            "not_found_meaning": "Present in Master Profile, absent from resume; preserved and never deleted.",
+            "not_provided_meaning": "Missing, null, empty, or omitted in both Master Profile and resume.",
+            "confidence_meaning": "confidence=1.0 indicates an unambiguous deterministic exact-key or alias-key match — not an AI-generated semantic confidence score."
+        }
+    }
+}

@@ -1,0 +1,89 @@
+{
+  "user": {
+    "name": "Keshvi Solanki",
+    "email": "keshvisolanki678@gmail.com"
+  },
+  "profile": {
+    "phone": "+91 9023607602",
+    "location": "Ahmedabad, Gujarat",
+    "headline": "MERN Stack Developer",
+    "summary": "Full Stack Developer experienced in building React and Node.js applications.",
+    "linkedin_url": null,
+    "github_url": null,
+    "portfolio_url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering",
+      "specialization": "Information Technology",
+      "institution": "Sardar Patel College of Engineering & Technology",
+      "university": "GTU University",
+      "start_year": 2024,
+      "end_year": 2027,
+      "currently_studying": true,
+      "grade": 8.5,
+      "description": null
+    }
+  ],
+  "experience": [],
+  "projects": [
+    {
+      "name": "KeshAI",
+      "category": "AI / Agentic AI",
+      "short_description": "Microservices-based AI assistant platform.",
+      "detailed_description": "An AI-powered application using LangChain, LangGraph and RAG.",
+      "technologies": "React.js, Node.js, Express.js, MongoDB, Redis, Qdrant",
+      "github_url": null,
+      "live_url": null,
+      "thumbnail": null,
+      "start_date": null,
+      "end_date": null,
+      "achievements": null
+    },
+    {
+      "name": "Old Portfolio Website",
+      "category": "Web Development",
+      "short_description": "Personal portfolio website.",
+      "detailed_description": "A portfolio website showcasing development projects.",
+      "technologies": "React.js, Tailwind CSS",
+      "github_url": null,
+      "live_url": null,
+      "thumbnail": null,
+      "start_date": null,
+      "end_date": null,
+      "achievements": null
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "category": "Programming Language",
+      "proficiency": "Intermediate",
+      "years_of_experience": 1.0
+    },
+    {
+      "name": "React.js",
+      "category": "Framework",
+      "proficiency": "Intermediate",
+      "years_of_experience": 1.0
+    },
+    {
+      "name": "MongoDB",
+      "category": "Database",
+      "proficiency": "Intermediate",
+      "years_of_experience": 1.0
+    }
+  ],
+  "certifications": [],
+  "career_preferences": {
+    "preferred_roles": ["MERN Stack Developer"],
+    "preferred_locations": ["Ahmedabad"],
+    "work_modes": ["Hybrid"],
+    "employment_types": ["Full-time"],
+    "expected_salary_min": 25000,
+    "expected_salary_max": 40000,
+    "salary_currency": "INR",
+    "notice_period": null,
+    "willing_to_relocate": true
+  }
+}

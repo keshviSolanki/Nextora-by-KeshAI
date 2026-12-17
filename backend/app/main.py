@@ -3,6 +3,7 @@ from fastapi import FastAPI
 # CORS Configuration
 from fastapi.middleware.cors import CORSMiddleware
 from app.routes.auth_routes import router as auth_router
+from app.routes.resume_routes import router as resume_router
 
 app = FastAPI(
     title="Nextora API",
@@ -24,6 +25,12 @@ app.add_middleware(
 # Register authentication routes
 app.include_router(
     auth_router,
+    prefix="/api/v1"
+)
+
+# Register resume routes
+app.include_router(
+    resume_router,
     prefix="/api/v1"
 )
 

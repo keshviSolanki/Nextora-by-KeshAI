@@ -1,0 +1,1605 @@
+﻿
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\career_preference.py
+========================================
+
+from datetime import datetime
+
+from sqlalchemy import (
+    String,
+    DateTime,
+    ForeignKey,
+    Boolean,
+    Numeric,
+    JSON,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class CareerPreference(Base):
+    __tablename__ = "career_preferences"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Foreign Key
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    # Preferred Job Roles
+    preferred_roles: Mapped[list] = mapped_column(
+        JSON,
+        default=list,
+        nullable=False
+    )
+
+    # Preferred Locations
+    preferred_locations: Mapped[list] = mapped_column(
+        JSON,
+        default=list,
+        nullable=False
+    )
+
+    # Work Preferences
+    work_modes: Mapped[list] = mapped_column(
+        JSON,
+        default=list,
+        nullable=False
+    )
+
+    employment_types: Mapped[list] = mapped_column(
+        JSON,
+        default=list,
+        nullable=False
+    )
+
+    # Salary Expectations
+    expected_salary_min: Mapped[float | None] = mapped_column(
+        Numeric(12, 2),
+        nullable=True
+    )
+
+    expected_salary_max: Mapped[float | None] = mapped_column(
+        Numeric(12, 2),
+        nullable=True
+    )
+
+    salary_currency: Mapped[str] = mapped_column(
+        String(3),
+        default="INR",
+        nullable=False
+    )
+
+    # Availability
+    notice_period: Mapped[str | None] = mapped_column(
+        String(50),
+        nullable=True
+    )
+
+    willing_to_relocate: Mapped[bool | None] = mapped_column(
+        Boolean,
+        nullable=True
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship
+    profile = relationship(
+        "UserProfile",
+        back_populates="career_preferences"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\certification.py
+========================================
+
+from datetime import date, datetime
+
+from sqlalchemy import (
+    String,
+    Date,
+    DateTime,
+    ForeignKey,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class Certification(Base):
+    __tablename__ = "certifications"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Foreign Key
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    # Certification Details
+    certification_type: Mapped[str] = mapped_column(
+        String(50),
+        default="Certification",
+        nullable=False
+    )
+
+    name: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False
+    )
+
+    organization: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False
+    )
+
+    # Dates
+    issue_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True
+    )
+
+    expiration_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True
+    )
+
+    # Credential Details
+    credential_id: Mapped[str | None] = mapped_column(
+        String(150),
+        nullable=True
+    )
+
+    credential_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship
+    profile = relationship(
+        "UserProfile",
+        back_populates="certifications"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\education.py
+========================================
+
+from datetime import datetime
+
+from sqlalchemy import (
+    String,
+    Text,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class Education(Base):
+    __tablename__ = "educations"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Foreign Key
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    # Education Details
+    degree: Mapped[str] = mapped_column(String(150), nullable=False)
+
+    specialization: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False
+    )
+
+    institution: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False
+    )
+
+    university: Mapped[str | None] = mapped_column(
+        String(200),
+        nullable=True
+    )
+
+    # Duration
+    start_year: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    end_year: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True
+    )
+
+    currently_studying: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    # Academic Performance
+    grade: Mapped[float | None] = mapped_column(
+        Numeric(4, 2),
+        nullable=True
+    )
+
+    # Additional Information
+    description: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship
+    profile = relationship("UserProfile", back_populates="educations")
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\experience.py
+========================================
+
+from datetime import date, datetime
+
+from sqlalchemy import (
+    String,
+    Text,
+    Date,
+    DateTime,
+    ForeignKey,
+    Boolean,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class Experience(Base):
+    __tablename__ = "experiences"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Foreign Key
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    # Professional Details
+    job_title: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False
+    )
+
+    company: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False
+    )
+
+    employment_type: Mapped[str] = mapped_column(
+        String(50),
+        nullable=False
+    )
+
+    location: Mapped[str | None] = mapped_column(
+        String(150),
+        nullable=True
+    )
+
+    # Employment Duration
+    start_date: Mapped[date] = mapped_column(
+        Date,
+        nullable=False
+    )
+
+    end_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True
+    )
+
+    currently_working: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    # Additional Details
+    description: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    technologies: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship
+    profile = relationship(
+        "UserProfile",
+        back_populates="experiences"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\project.py
+========================================
+
+from datetime import date, datetime
+
+from sqlalchemy import (
+    String,
+    Text,
+    Date,
+    DateTime,
+    ForeignKey,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Foreign Key
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    # Basic Project Details
+    name: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False
+    )
+
+    category: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    short_description: Mapped[str] = mapped_column(
+        Text,
+        nullable=False
+    )
+
+    detailed_description: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    # Technologies
+    technologies: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    # Project Links
+    github_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    live_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    thumbnail: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    # Project Duration
+    start_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True
+    )
+
+    end_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True
+    )
+
+    # Achievements
+    achievements: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship
+    profile = relationship(
+        "UserProfile",
+        back_populates="projects"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\resume.py
+========================================
+
+from datetime import datetime
+
+from sqlalchemy import (
+    String,
+    Text,
+    DateTime,
+    ForeignKey,
+    Boolean,
+    Integer,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class Resume(Base):
+    __tablename__ = "resumes"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    # Resume Details
+    resume_name: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False
+    )
+
+    target_role: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False
+    )
+
+    original_filename: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+
+    # File Storage Details
+    storage_key: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    file_type: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False
+    )
+
+    file_size: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True
+    )
+
+    # Resume Processing
+    parsing_status: Mapped[str] = mapped_column(
+        String(50),
+        default="pending",
+        nullable=False
+    )
+
+    summary: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    is_default: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship with Master Profile
+    profile = relationship(
+        "UserProfile",
+        back_populates="resumes"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\skill.py
+========================================
+
+from datetime import datetime
+
+from sqlalchemy import (
+    String,
+    DateTime,
+    ForeignKey,
+    Boolean,
+    Numeric,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class Skill(Base):
+    __tablename__ = "skills"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Foreign Key
+    user_profile_id: Mapped[int] = mapped_column(
+        ForeignKey("user_profiles.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    # Skill Details
+    name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    category: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    proficiency: Mapped[str] = mapped_column(
+        String(50),
+        nullable=False
+    )
+
+    years_of_experience: Mapped[float | None] = mapped_column(
+        Numeric(4, 1),
+        nullable=True
+    )
+
+    # Skill Source and Confirmation
+    source: Mapped[str] = mapped_column(
+        String(50),
+        default="Manually added",
+        nullable=False
+    )
+
+    confirmed: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship
+    profile = relationship(
+        "UserProfile",
+        back_populates="skills"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\user.py
+========================================
+from sqlalchemy import String, DateTime, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.database.base import Base
+from datetime import datetime
+
+class User(Base):
+    __tablename__ = "users"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+
+    # Firebase Authentication Details
+    firebase_uid: Mapped[str] = mapped_column(
+        String(128),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    # Basic User Details
+    name: Mapped[str] = mapped_column(String(150), nullable=False)
+
+    email: Mapped[str] = mapped_column(
+        String(255),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    profile_picture: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    # Account Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Relationship with Master Profile
+    profile = relationship(
+        "UserProfile",
+        back_populates="user",
+        uselist=False,
+        cascade="all, delete-orphan"
+    )
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\user_profile.py
+========================================
+
+from datetime import datetime
+
+from sqlalchemy import (
+    String,
+    Text,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database.base import Base
+
+
+class UserProfile(Base):
+    __tablename__ = "user_profiles"
+
+    # Primary Key
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True
+    )
+
+    # Relationship with User
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    # Personal Information
+    phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    location: Mapped[str | None] = mapped_column(String(150), nullable=True)
+
+    # Professional Information
+    headline: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # Social Links
+    linkedin_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    github_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    portfolio_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
+    # Profile Completion
+    profile_completion_percentage: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        nullable=False
+    )
+
+    master_profile_completed: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    profile_completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    onboarding_step: Mapped[str] = mapped_column(
+        String(50),
+        default="resume_upload",
+        nullable=False
+    )
+
+    # Timestamps
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False
+    )
+
+    # Reverse Relationship with User
+    user = relationship("User", back_populates="profile")
+
+    # Relationship with Education
+    educations = relationship(
+        "Education",
+        back_populates="profile",
+        cascade="all, delete-orphan"
+    )
+
+    # Relationship with Experience
+    experiences = relationship(
+        "Experience",
+        back_populates="profile",
+        cascade="all, delete-orphan"
+    )
+
+    # Relationship with Projects
+    projects = relationship(
+        "Project",
+        back_populates="profile",
+        cascade="all, delete-orphan"
+    )
+
+    # Relationship with Skills
+    skills = relationship(
+        "Skill",
+        back_populates="profile",
+        cascade="all, delete-orphan"
+    )
+
+    # Relationship with Certifications
+    certifications = relationship(
+        "Certification",
+        back_populates="profile",
+        cascade="all, delete-orphan"
+    )
+
+    # Relationship with Career Preferences
+    career_preferences = relationship(
+        "CareerPreference",
+        back_populates="profile",
+        uselist=False,
+        cascade="all, delete-orphan"
+    )
+
+    # Relationship with resume 
+    resumes = relationship(
+    "Resume",
+    back_populates="profile",
+    cascade="all, delete-orphan"
+)
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\models\__init__.py
+========================================
+from app.models.user import User
+from app.models.user_profile import UserProfile
+from app.models.education import Education
+from app.models.experience import Experience
+from app.models.project import Project
+from app.models.skill import Skill
+from app.models.certification import Certification
+from app.models.career_preference import CareerPreference
+from app.models.resume import Resume
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\ai_resume_schema.py
+========================================
+
+from pydantic import BaseModel, Field, ConfigDict
+from datetime import date
+from decimal import Decimal
+
+
+# AI-extracted personal and professional information
+class AIProfileData(BaseModel):
+    phone: str | None = None
+    location: str | None = None
+
+    headline: str | None = None
+    summary: str | None = None
+
+    linkedin_url: str | None = None
+    github_url: str | None = None
+    portfolio_url: str | None = None
+
+
+# AI-extracted education information
+class AIEducationData(BaseModel):
+    degree: str | None = None
+    specialization: str | None = None
+    institution: str | None = None
+    university: str | None = None
+
+    start_year: int | None = None
+    end_year: int | None = None
+    currently_studying: bool | None = None
+
+    grade: Decimal | None = None
+    description: str | None = None
+
+    # AI-extracted work experience information
+class AIExperienceData(BaseModel):
+    job_title: str | None = None
+    company: str | None = None
+    employment_type: str | None = None
+    location: str | None = None
+
+    start_date: date | None = None
+    end_date: date | None = None
+    currently_working: bool | None = None
+
+    description: str | None = None
+    technologies: str | None = None
+
+    # AI-extracted project information
+class AIProjectData(BaseModel):
+    name: str | None = None
+    category: str | None = None
+    short_description: str | None = None
+
+    detailed_description: str | None = None
+    technologies: str | None = None
+
+    github_url: str | None = None
+    live_url: str | None = None
+    thumbnail: str | None = None
+
+    start_date: date | None = None
+    end_date: date | None = None
+
+    achievements: str | None = None
+
+# AI-extracted skills information
+class AISkillData(BaseModel):
+    name: str
+    category: str | None = None
+    proficiency: str | None = None
+    years_of_experience: Decimal | None = None
+
+    # AI-extracted certification information
+class AICertificationData(BaseModel):
+    certification_type: str | None = "Certification"
+    name: str | None = None
+    organization: str | None = None
+
+    issue_date: date | None = None
+    expiration_date: date | None = None
+
+    credential_id: str | None = None
+    credential_url: str | None = None
+
+    # Complete AI resume extraction response
+class AIResumeExtractionResponse(BaseModel):
+
+    profile: AIProfileData | None = None
+
+    education: list[AIEducationData] = Field(default_factory=list)
+    experience: list[AIExperienceData] = Field(default_factory=list)
+    projects: list[AIProjectData] = Field(default_factory=list)
+    skills: list[AISkillData] = Field(default_factory=list)
+    certifications: list[AICertificationData] = Field(default_factory=list)
+
+    resume_summary: str | None = None
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\auth_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict
+
+
+# Data received from frontend
+class GoogleLoginRequest(BaseModel):
+    id_token: str
+
+
+# User data returned to frontend
+class UserResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: str
+    profile_picture: str | None = None
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\career_preference_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+from decimal import Decimal
+
+
+# Data received when creating career preferences
+class CareerPreferenceCreate(BaseModel):
+    preferred_roles: list[str] = Field(default_factory=list)
+    preferred_locations: list[str] = Field(default_factory=list)
+
+    work_modes: list[str] = Field(default_factory=list)
+    employment_types: list[str] = Field(default_factory=list)
+
+    expected_salary_min: Decimal | None = Field(
+        default=None,
+        ge=0
+    )
+
+    expected_salary_max: Decimal | None = Field(
+        default=None,
+        ge=0
+    )
+
+    salary_currency: str = Field(
+        default="INR",
+        min_length=3,
+        max_length=3
+    )
+
+    notice_period: str | None = Field(default=None, max_length=50)
+
+    willing_to_relocate: bool | None = None
+
+
+# Data received when updating career preferences
+class CareerPreferenceUpdate(BaseModel):
+    preferred_roles: list[str] | None = None
+    preferred_locations: list[str] | None = None
+
+    work_modes: list[str] | None = None
+    employment_types: list[str] | None = None
+
+    expected_salary_min: Decimal | None = Field(default=None, ge=0)
+    expected_salary_max: Decimal | None = Field(default=None, ge=0)
+
+    salary_currency: str | None = Field(
+        default=None,
+        min_length=3,
+        max_length=3
+    )
+
+    notice_period: str | None = Field(default=None, max_length=50)
+
+    willing_to_relocate: bool | None = None
+
+
+# Data returned to the frontend
+class CareerPreferenceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    preferred_roles: list[str]
+    preferred_locations: list[str]
+
+    work_modes: list[str]
+    employment_types: list[str]
+
+    expected_salary_min: Decimal | None = None
+    expected_salary_max: Decimal | None = None
+
+    salary_currency: str
+
+    notice_period: str | None = None
+    willing_to_relocate: bool | None = None
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\certification_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import date, datetime
+
+
+# Data received when adding a certification
+class CertificationCreate(BaseModel):
+    certification_type: str = Field(
+        default="Certification",
+        max_length=50
+    )
+
+    name: str = Field(min_length=1, max_length=200)
+    organization: str = Field(min_length=1, max_length=200)
+
+    issue_date: date | None = None
+    expiration_date: date | None = None
+
+    credential_id: str | None = Field(default=None, max_length=150)
+    credential_url: str | None = Field(default=None, max_length=500)
+
+
+# Data received when updating a certification
+class CertificationUpdate(BaseModel):
+    certification_type: str | None = Field(default=None, max_length=50)
+
+    name: str | None = Field(default=None, max_length=200)
+    organization: str | None = Field(default=None, max_length=200)
+
+    issue_date: date | None = None
+    expiration_date: date | None = None
+
+    credential_id: str | None = Field(default=None, max_length=150)
+    credential_url: str | None = Field(default=None, max_length=500)
+
+
+# Data returned to the frontend
+class CertificationResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    certification_type: str
+    name: str
+    organization: str
+
+    issue_date: date | None = None
+    expiration_date: date | None = None
+
+    credential_id: str | None = None
+    credential_url: str | None = None
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\education_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+from decimal import Decimal
+
+
+# Data received when adding education
+class EducationCreate(BaseModel):
+    degree: str = Field(min_length=1, max_length=150)
+    specialization: str = Field(min_length=1, max_length=150)
+    institution: str = Field(min_length=1, max_length=200)
+
+    university: str | None = Field(default=None, max_length=200)
+
+    start_year: int
+    end_year: int | None = None
+
+    currently_studying: bool = False
+
+    grade: Decimal | None = None
+    description: str | None = None
+
+
+# Data received when updating education
+class EducationUpdate(BaseModel):
+    degree: str | None = Field(default=None, max_length=150)
+    specialization: str | None = Field(default=None, max_length=150)
+    institution: str | None = Field(default=None, max_length=200)
+
+    university: str | None = Field(default=None, max_length=200)
+
+    start_year: int | None = None
+    end_year: int | None = None
+
+    currently_studying: bool | None = None
+
+    grade: Decimal | None = None
+    description: str | None = None
+
+
+# Data returned to the frontend
+class EducationResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    degree: str
+    specialization: str
+    institution: str
+    university: str | None = None
+
+    start_year: int
+    end_year: int | None = None
+
+    currently_studying: bool
+    grade: Decimal | None = None
+    description: str | None = None
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\experience_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import date, datetime
+
+
+# Data received when adding work experience
+class ExperienceCreate(BaseModel):
+    job_title: str = Field(min_length=1, max_length=150)
+    company: str = Field(min_length=1, max_length=200)
+    employment_type: str = Field(min_length=1, max_length=50)
+
+    location: str | None = Field(default=None, max_length=150)
+
+    start_date: date
+    end_date: date | None = None
+    currently_working: bool = False
+
+    description: str | None = None
+    technologies: str | None = None
+
+
+# Data received when updating work experience
+class ExperienceUpdate(BaseModel):
+    job_title: str | None = Field(default=None, max_length=150)
+    company: str | None = Field(default=None, max_length=200)
+    employment_type: str | None = Field(default=None, max_length=50)
+
+    location: str | None = Field(default=None, max_length=150)
+
+    start_date: date | None = None
+    end_date: date | None = None
+    currently_working: bool | None = None
+
+    description: str | None = None
+    technologies: str | None = None
+
+
+# Data returned to the frontend
+class ExperienceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    job_title: str
+    company: str
+    employment_type: str
+
+    location: str | None = None
+
+    start_date: date
+    end_date: date | None = None
+    currently_working: bool
+
+    description: str | None = None
+    technologies: str | None = None
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\project_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import date, datetime
+
+
+# Data received when adding a project
+class ProjectCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    category: str = Field(min_length=1, max_length=100)
+
+    short_description: str = Field(min_length=1)
+
+    detailed_description: str | None = None
+    technologies: str | None = None
+
+    github_url: str | None = Field(default=None, max_length=500)
+    live_url: str | None = Field(default=None, max_length=500)
+    thumbnail: str | None = Field(default=None, max_length=500)
+
+    start_date: date | None = None
+    end_date: date | None = None
+
+    achievements: str | None = None
+
+
+# Data received when updating a project
+class ProjectUpdate(BaseModel):
+    name: str | None = Field(default=None, max_length=200)
+    category: str | None = Field(default=None, max_length=100)
+
+    short_description: str | None = None
+
+    detailed_description: str | None = None
+    technologies: str | None = None
+
+    github_url: str | None = Field(default=None, max_length=500)
+    live_url: str | None = Field(default=None, max_length=500)
+    thumbnail: str | None = Field(default=None, max_length=500)
+
+    start_date: date | None = None
+    end_date: date | None = None
+
+    achievements: str | None = None
+
+
+# Data returned to the frontend
+class ProjectResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    name: str
+    category: str
+    short_description: str
+
+    detailed_description: str | None = None
+    technologies: str | None = None
+
+    github_url: str | None = None
+    live_url: str | None = None
+    thumbnail: str | None = None
+
+    start_date: date | None = None
+    end_date: date | None = None
+
+    achievements: str | None = None
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\resume_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+
+
+# Data received when adding a resume
+class ResumeCreate(BaseModel):
+    resume_name: str = Field(min_length=1, max_length=150)
+    target_role: str = Field(min_length=1, max_length=150)
+
+    original_filename: str = Field(min_length=1, max_length=255)
+
+    file_type: str = Field(min_length=1, max_length=20)
+
+
+# Data received when updating resume details
+class ResumeUpdate(BaseModel):
+    resume_name: str | None = Field(default=None, max_length=150)
+    target_role: str | None = Field(default=None, max_length=150)
+
+
+# Data returned to the frontend
+class ResumeResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    resume_name: str
+    target_role: str
+    original_filename: str
+
+    storage_key: str | None = None
+    file_type: str
+    file_size: int | None = None
+
+    parsing_status: str
+    summary: str | None = None
+
+    is_default: bool
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\skill_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+from decimal import Decimal
+
+
+# Data received when adding a skill
+class SkillCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    category: str = Field(min_length=1, max_length=100)
+    proficiency: str = Field(min_length=1, max_length=50)
+
+    years_of_experience: Decimal | None = Field(
+        default=None,
+        ge=0,
+        le=99.9
+    )
+
+
+# Data received when updating a skill
+class SkillUpdate(BaseModel):
+    name: str | None = Field(default=None, max_length=100)
+    category: str | None = Field(default=None, max_length=100)
+    proficiency: str | None = Field(default=None, max_length=50)
+
+    years_of_experience: Decimal | None = Field(
+        default=None,
+        ge=0,
+        le=99.9
+    )
+
+
+# Data returned to the frontend
+class SkillResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_profile_id: int
+
+    name: str
+    category: str
+    proficiency: str
+
+    years_of_experience: Decimal | None = None
+
+    source: str
+    confirmed: bool
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\user_profile_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+
+
+# Data received when creating a user profile
+class UserProfileCreate(BaseModel):
+    phone: str | None = Field(default=None, max_length=20)
+    location: str | None = Field(default=None, max_length=150)
+
+    headline: str | None = Field(default=None, max_length=200)
+    summary: str | None = None
+
+    linkedin_url: str | None = Field(default=None, max_length=500)
+    github_url: str | None = Field(default=None, max_length=500)
+    portfolio_url: str | None = Field(default=None, max_length=500)
+
+
+# Data received when updating an existing profile
+class UserProfileUpdate(BaseModel):
+    phone: str | None = Field(default=None, max_length=20)
+    location: str | None = Field(default=None, max_length=150)
+
+    headline: str | None = Field(default=None, max_length=200)
+    summary: str | None = None
+
+    linkedin_url: str | None = Field(default=None, max_length=500)
+    github_url: str | None = Field(default=None, max_length=500)
+    portfolio_url: str | None = Field(default=None, max_length=500)
+
+
+# Data returned to the frontend
+class UserProfileResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+
+    phone: str | None = None
+    location: str | None = None
+
+    headline: str | None = None
+    summary: str | None = None
+
+    linkedin_url: str | None = None
+    github_url: str | None = None
+    portfolio_url: str | None = None
+
+    profile_completion_percentage: int
+    master_profile_completed: bool
+    profile_completed_at: datetime | None = None
+    onboarding_step: str
+
+    created_at: datetime
+    updated_at: datetime
+
+
+========================================
+FILE: C:\Users\Keshvi Solanki\sigma.h\Nextora-by-keshAI\backend\app\schemas\user_schema.py
+========================================
+
+from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+from pydantic import BaseModel, EmailStr, ConfigDict, Field
+
+
+# Data received when creating a user internally
+class UserCreate(BaseModel):
+    firebase_uid: str = Field(min_length=1, max_length=128)
+    name: str = Field(min_length=1, max_length=150)
+    email: EmailStr
+    profile_picture: str | None = Field(default=None, max_length=500)
+
+
+# Data returned to the frontend
+class UserResponseSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: EmailStr
+    profile_picture: str | None = None
+
+    created_at: datetime
+    updated_at: datetime
